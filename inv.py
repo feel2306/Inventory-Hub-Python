@@ -255,6 +255,17 @@ def stock_arrived():
 
 # selling
 def sell():
+
+    user_id = st.session_state.user_id
+    with sql.connect(dbname) as con:
+        cursor = con.cursor()
+        cursor.execute("SELECT item_name FROM inventory WHERE user_id = ?", (user_id,))
+        items = [row[0] for row in cursor.fetchall()]
+
+    if not items:
+        st.warning("No items available to delete.")
+        return
+        
     with st.form("selling"):
         user_id = st.session_state.user_id
         with sql.connect(dbname) as con:
