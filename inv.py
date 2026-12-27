@@ -402,7 +402,7 @@ def delete():
                         (user_id, item_to_delete),
                     )
                     con.commit()
-                st.success(f"{item_to_delete} deleted from inventory.")
+                st.success(f"{item_to_delete} Deleted from inventory.")
                 time.sleep(1)
                 st.rerun()
 
