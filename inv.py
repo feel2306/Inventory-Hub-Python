@@ -530,7 +530,49 @@ def profile():
             st.session_state.logged_in = False
             st.session_state.current_page = None
             st.rerun()
-                             
+
+
+def landing_page():
+    st.markdown(
+        """
+        <div style="
+            background: linear-gradient(135deg, rgba(0, 174, 239, 0.16), rgba(15, 23, 42, 0.72));
+            border: 1px solid rgba(0, 174, 239, 0.35);
+            border-radius: 18px;
+            padding: 32px 28px;
+            margin-bottom: 24px;
+            text-align: center;">
+            <h2 style="margin: 0 0 10px 0;">Smarter Stock, Expiry &amp; Profit Tracking</h2>
+            <p style="margin: 0 auto 20px auto; max-width: 720px; opacity: 0.9; font-size: 1.05rem;">
+                Inventory Hub keeps each shop owner's catalog, low-stock warnings, expiry alerts,
+                and daily ₹ profit charts organized in one place.
+            </p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric("Per-User Isolation", "SQLite", "Scoped by user_id")
+    c2.metric("Expiry Watch", "7 Days", "Expired & due alerts")
+    c3.metric("Low-Stock Rule", "≤ 15 units", "Instant warnings")
+    c4.metric("Daily Analytics", "Plotly", "Sales & ₹ profit")
+
+    st.markdown("")
+
+    f1, f2, f3 = st.columns(3)
+    with f1:
+        st.subheader("📦 Stock & Expiry Control")
+        st.write("Track arrival dates, buying/selling prices, low-stock thresholds, and batches nearing expiration.")
+    with f2:
+        st.subheader("🛒 Fast Checkout & Updates")
+        st.write("Sell items with automatic stock deduction, block expired sales, and update prices or delete SKUs safely.")
+    with f3:
+        st.subheader("📈 Daily Profit Insights")
+        st.write("Review same-day units sold, item-level profit bars, and total ₹ net profit at a glance.")
+
+    st.markdown("")
+    st.caption("Ready to start? Use **Login** below if you already have an account, or **Register** to create one.")
 # <<<----------- MAIN ----------->>>
 
 st.set_page_config(
@@ -541,13 +583,17 @@ db()
 st.session_state.setdefault("logged_in", False)
 if not st.session_state.logged_in:
     st.markdown("<h1 style='text-align:center;'>📦 Inventory Hub</h1>", unsafe_allow_html=True)
-    st.markdown('<div style="border-bottom: 2px solid #00AEEF; margin: 10px 0 40px 0;"></div>',unsafe_allow_html=True,)
+    st.markdown('<div style="border-bottom: 2px solid #00AEEF; margin: 10px 0 28px 0;"></div>', unsafe_allow_html=True)
+
+    landing_page()
+
+    st.markdown('<div style="border-bottom: 1px solid rgba(255,255,255,0.12); margin: 28px 0 20px 0;"></div>', unsafe_allow_html=True)
     t1, t2, t3 = st.tabs(["Login", "Register", "Forgot"])
-    with t1: 
+    with t1:
         login()
-    with t2: 
+    with t2:
         register()
-    with t3: 
+    with t3:
         forgot()
 else:
     st.markdown("<h1 style='text-align:center; padding-bottom:50px'>📦 Inventory Hub</h1>", unsafe_allow_html=True)
