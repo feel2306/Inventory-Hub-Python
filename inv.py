@@ -325,6 +325,17 @@ def sell():
 
 # Update  
 def update():
+
+    user_id = st.session_state.user_id
+    with sql.connect(dbname) as con:
+        cursor = con.cursor()
+        cursor.execute("SELECT item_name FROM inventory WHERE user_id = ?", (user_id,))
+        items = [row[0] for row in cursor.fetchall()]
+
+    if not items:
+        st.warning("No items available to update.")
+        return
+    
     with st.form("update item"):
         user_id = st.session_state.user_id
         st.markdown("")
