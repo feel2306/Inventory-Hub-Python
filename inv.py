@@ -349,37 +349,40 @@ def update():
 
 # delete item
 def delete():
-    with st.form("delete"):
-        with sql.connect(dbname) as con:
-            user_id = st.session_state.user_id
-            cursor = con.cursor()
-            cursor.execute("SELECT item_name FROM inventory WHERE user_id = ?", (user_id,))
-            items = [row[0] for row in cursor.fetchall()]
-            if items:
-                st.markdown("")
-                st.header("🗑️ Delete Item")
-                st.markdown("")
-                item_to_delete = st.selectbox(
-                    "Select item to delete",
-                    items,
-                    index=None,
-                    placeholder="Select an item"
-                )
-                if st.form_submit_button("Delete"):
-                    if not item_to_delete:
-                        st.warning("Please select an item to delete !!")
-                    else:
-                        cursor.execute(
-                            "DELETE FROM inventory WHERE user_id = ? AND item_name = ?",
-                            (user_id, item_to_delete)
-                        )
-                        con.commit()
-                        st.success(f"{item_to_delete} deleted from inventory.")
-                        time.sleep(1)
-                        st.rerun()
-            else:
-                st.warning("No items available to delete.")
+    user_id = st.session_state.user_id
+    with sql.connect(dbname) as con:
+        cursor = con.cursor()
+        cursor.execute("SELECT item_name FROM inventory WHERE user_id = ?", (user_id,))
+        items = [row[0] for row in cursor.fetchall()]
 
+    if not items:
+        st.warning("No items available to delete.")
+        return
+
+    with st.form("delete"):
+        st.markdown("")
+        st.header("🗑️ Delete Item")
+        st.markdown("")
+        item_to_delete = st.selectbox(
+            "Select item to delete",
+            items,
+            index=None,
+            placeholder="Select an item",
+        )
+        if st.form_submit_button("Delete"):
+            if not item_to_delete:
+                st.warning("Please select an item to delete !!")
+            else:
+                with sql.connect(dbname) as con:
+                    cursor = con.cursor()
+                    cursor.execute(
+                        "DELETE FROM inventory WHERE user_id = ? AND item_name = ?",
+                        (user_id, item_to_delete),
+                    )
+                    con.commit()
+                st.success(f"{item_to_delete} deleted from inventory.")
+                time.sleep(1)
+                st.rerun()
 
 # daily analysis of selling and profit
 def analysis():
