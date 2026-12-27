@@ -118,27 +118,42 @@ def login():
 # register user
 def register():
     with st.form("register"):
-        name = st.text_input("Enter Username : ")
+        name = st.text_input("Enter Username : ").strip()
         password = st.text_input("Enter Password : ", type="password")
-        mobile = st.text_input("Enter Mobile No. : ")
-        
+        mobile = st.text_input("Enter Mobile No. : ", max_chars=10).strip()
+
         if st.form_submit_button("Register"):
             if not name or not password or not mobile:
                 st.error("All fields are required !")
             elif not mobile.isdigit() or len(mobile) != 10:
                 st.error("Invalid mobile number !")
-            elif len(password) < 6 or not re.match("^[A-Za-z](?=.*\d)(?=.*[^A-Za-z0-9]).{5,}$", password):
+            elif len(password) < 6 or not re.match(r"^[A-Za-z](?=.*\d)(?=.*[^A-Za-z0-9]).{5,}$", password):
                 st.warning("Enter a valid Password !!")
                 st.info("Password must start with a letter, contain a digit, a special character, and be at least 6 characters long.")
             else:
                 try:
                     with sql.connect(dbname) as con:
                         cursor = con.cursor()
-                        cursor.execute("""INSERT INTO users (u_name, pass, mobile) VALUES (?, ?, ?)""",(name, password, mobile),)
+                        cursor.execute(
+                            "SELECT u_name, mobile FROM users WHERE u_name = ? OR mobile = ?",
+                            (name, mobile),
+                        )
+                        existing = cursor.fetchone()
+                        if existing:
+                            if existing[0] == name:
+                                st.error("Username already exists !!")
+                            else:
+                                st.error("Mobile number already exists !!")
+                            return
+
+                        cursor.execute(
+                            "INSERT INTO users (u_name, pass, mobile) VALUES (?, ?, ?)",
+                            (name, password, mobile),
+                        )
                         con.commit()
                         st.success("Registration successful! Go to log in tab")
                 except sql.IntegrityError:
-                        st.error("Username already exists !!")
+                    st.error("Username or mobile number already exists !!")
 
 # forgot password
 def forgot():
