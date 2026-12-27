@@ -3,7 +3,7 @@
 A desktop-style inventory management web app built with **Python**, **Streamlit**, and **SQLite3**. Manage your stock, track sales, monitor profits, and get expiry & low-stock alerts — all in one place.
 
 ## Live Demo
-[Inventory Hub](https://your-app-name.streamlit.app)
+[Inventory Hub](https://inventory-app-python-vfjtnhrktancyuqnwwxujd.streamlit.app/)
 ---
 
 ## 🚀 Features
