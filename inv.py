@@ -263,9 +263,9 @@ def sell():
         items = [row[0] for row in cursor.fetchall()]
 
     if not items:
-        st.warning("No items available to delete.")
+        st.warning("No items available to Sell.")
         return
-        
+
     with st.form("selling"):
         user_id = st.session_state.user_id
         with sql.connect(dbname) as con:
